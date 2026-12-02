@@ -63,17 +63,12 @@ def highlights(ad):
 
 
 def badges(ad):
-    d = (ad.get("description") or "") + " " + (ad.get("additionalInformationValue") or "")
+    d = (ad.get("description") or "") + " " + (ad.get("otherEquipment") or "") + " " + (ad.get("additionalInformationValue") or "")
     b = []
-    m = re.search(r"dovezen\w* (?:po [^ ]+ majiteľovi )?z (\w+)", d)
-    if m: b.append(f"Dovezené z {m.group(1)}")
-    if "po prvom majiteľovi" in d: b.append("1. majiteľ")
-    if re.search(r"servisn\w+ histór|servisovan", d): b.append("Servisná história")
-    if "Garancia najazdených" in d: b.append("Garancia najazdených km")
-    if re.search(r"diagnostick|diagnostika bez chýb", d): b.append("Technicky aj diagnosticky skontrolované")
-    if "odpočet DPH" in d: b.append("Možný odpočet DPH")
-    if "financovani" in d or ad.get("leasingPossible"): b.append("Financovanie od 10 % akontácie")
-    if CFG["warranty_on_all"] or "rozšírenej záruky" in d: b.append("Možnosť predĺženej záruky až na 3 roky")
+    if re.search(r"nelakovan|originálny lak|bez lakovania|pôvodný lak", d, re.I): b.append("Nelakované")
+    if re.search(r"servisn\w+ (histór|knižk)|servisovan", d, re.I): b.append("Servisná história")
+    b.append("Aj na splátky")
+    b.append("Možnosť rozšírenej záruky")
     return b
 
 
@@ -91,24 +86,24 @@ body { font-family: Inter, 'DejaVu Sans', sans-serif; color: #10202f; -webkit-pr
 .brand { font-size: 13mm; font-weight: 900; letter-spacing: -.3mm; color: #0f2a44 }
 .brand span { color: #d8402b }
 .sale { font-size: 6mm; font-weight: 800; letter-spacing: 1.2mm; color: #fff; background: #d8402b; padding: 2.4mm 5mm; border-radius: 2mm }
-h1 { font-size: 17mm; line-height: 1.02; font-weight: 900; letter-spacing: -.5mm; margin-top: 7mm }
+h1 { font-size: 16mm; line-height: 1.02; font-weight: 900; letter-spacing: -.5mm; margin-top: 6mm }
 .sub { font-size: 7mm; font-weight: 600; color: #4a5b6c; margin-top: 2mm }
-.price { margin-top: 6mm; display: flex; align-items: baseline; gap: 5mm; flex-wrap: wrap }
+.price { margin-top: 5mm; display: flex; align-items: baseline; gap: 5mm; flex-wrap: wrap }
 .price b { font-size: 24mm; font-weight: 900; color: #d8402b; letter-spacing: -.8mm; line-height: 1 }
 .price i { font-style: normal; font-size: 5mm; color: #4a5b6c; font-weight: 600 }
-.specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5mm; margin-top: 7mm }
+.specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5mm; margin-top: 6mm }
 .spec { border: .5mm solid #c9d3dd; border-radius: 2.5mm; padding: 2.8mm 3.5mm }
 .spec small { display: block; font-size: 3.4mm; text-transform: uppercase; letter-spacing: .4mm; color: #6b7c8c; font-weight: 700 }
 .spec div { font-size: 6.2mm; font-weight: 800; margin-top: .6mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-.mid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 7mm; margin-top: 7mm; flex: 1; min-height: 0; overflow: hidden }
+.mid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 7mm; margin-top: 6mm; flex: 1; min-height: 0; overflow: hidden }
 .mid > div { min-height: 0; overflow: hidden }
 h2 { font-size: 4mm; text-transform: uppercase; letter-spacing: .6mm; color: #6b7c8c; margin-bottom: 2.5mm }
 ul { list-style: none }
 .eq li { font-size: 4.5mm; line-height: 1.3; padding: 1.1mm 0 1.1mm 5.5mm; position: relative; border-bottom: .3mm solid #e3e9ef }
 .eq li::before { content: ""; position: absolute; left: 0; top: 2.9mm; width: 2.2mm; height: 2.2mm; background: #0f2a44; border-radius: 50% }
-.bd li { font-size: 4.5mm; font-weight: 700; line-height: 1.25; padding: 2mm 0 2mm 7mm; position: relative }
-.bd li::before { content: "✓"; position: absolute; left: 0; top: 1.6mm; color: #fff; background: #1d8a4e; width: 5mm; height: 5mm; border-radius: 50%; font-size: 3.4mm; text-align: center; line-height: 5mm }
-.foot { display: flex; gap: 6mm; align-items: center; background: #0f2a44; color: #fff; border-radius: 3mm; padding: 5mm 6mm; margin-top: 5mm }
+.bd li { font-size: 5.4mm; font-weight: 800; line-height: 1.2; padding: 1.8mm 0 1.8mm 8.5mm; position: relative }
+.bd li::before { content: "✓"; position: absolute; left: 0; top: 1.8mm; color: #fff; background: #1d8a4e; width: 6.5mm; height: 6.5mm; border-radius: 50%; font-size: 4.4mm; text-align: center; line-height: 6.5mm }
+.foot { display: flex; gap: 6mm; align-items: center; background: #0f2a44; color: #fff; border-radius: 3mm; padding: 4.5mm 6mm; margin-top: 4mm }
 .qr { background: #fff; padding: 2.5mm; border-radius: 2mm; width: 36mm; height: 36mm; flex: none }
 .qr svg { width: 100%; height: 100% }
 .call small { font-size: 3.8mm; text-transform: uppercase; letter-spacing: .6mm; opacity: .75; font-weight: 700 }
@@ -119,7 +114,7 @@ ul { list-style: none }
 
 
 # drop equipment lines that would not fit above the contact box
-FIT = """document.querySelectorAll('.mid > div').forEach(c => {
+FIT = """document.querySelectorAll('.mid > div:first-child').forEach(c => {
   const ul = c.querySelector('ul');
   while (ul.lastElementChild && c.scrollHeight > c.clientHeight) ul.lastElementChild.remove();
 });"""
@@ -149,7 +144,7 @@ def page(ad):
   <div class="specs">{''.join(f'<div class="spec"><small>{e(k)}</small><div>{e(v)}</div></div>' for k, v in specs)}</div>
   <div class="mid">
     <div><h2>Výbava</h2><ul class="eq">{''.join(f'<li>{e(h)}</li>' for h in highlights(ad))}</ul></div>
-    <div><h2>Prečo toto auto</h2><ul class="bd">{''.join(f'<li>{e(b)}</li>' for b in badges(ad))}</ul></div>
+    <div><h2>Prečo u nás</h2><ul class="bd">{''.join(f'<li>{e(b)}</li>' for b in badges(ad))}</ul></div>
   </div>
   <div class="foot">
     <div class="qr">{qr_svg(ad['url'])}</div>
